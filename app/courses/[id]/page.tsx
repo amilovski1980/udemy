@@ -2,8 +2,9 @@ import { courses } from '@/data/courses';
 import { notFound } from 'next/navigation';
 import { Star, CheckCircle } from 'lucide-react';
 
-export default async function CourseDetailPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
+export default async function CourseDetailPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
+  const id = params.id;
   const course = courses.find(c => c.id === id);
 
   if (!course) notFound();
