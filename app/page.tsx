@@ -8,7 +8,6 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Navbar */}
       <nav className="flex items-center justify-between px-6 py-3 border-b sticky top-0 bg-white z-50">
         <div className="text-2xl font-bold text-udemy-purple">UdemyClone</div>
         <div className="flex-1 mx-8 relative">
@@ -24,7 +23,6 @@ export default function HomePage() {
         </div>
       </nav>
 
-      {/* Hero */}
       <section className="relative h-[400px] bg-gray-200 flex items-center px-12">
         <div className="z-10 bg-white p-8 shadow-xl max-w-md">
           <h1 className="text-4xl font-bold mb-4">Apprenez sans limites</h1>
@@ -33,7 +31,6 @@ export default function HomePage() {
         <img src="https://picsum.photos/seed/hero/1200/400" className="absolute inset-0 w-full h-full object-cover" alt="Hero" />
       </section>
 
-      {/* Course Grid */}
       <main className="p-12">
         <h2 className="text-3xl font-bold mb-8">Nos meilleurs cours</h2>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
