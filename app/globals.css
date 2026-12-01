@@ -4,14 +4,19 @@
 
 :root {
   --ios-blur: blur(20px);
+  --ios-accent: #007AFF;
+  --ios-bg: #F2F2F7;
+  --ios-text: #000000;
+  --ios-text-secondary: #8E8E93;
 }
 
 body {
-  color: #000000;
-  background: #F2F2F7;
+  color: var(--ios-text);
+  background: var(--ios-bg);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
 .glass-effect {
@@ -23,14 +28,15 @@ body {
 
 .ios-card {
   background: white;
-  border-radius: 20px;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+  border-radius: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
 }
 
 .ios-card:active {
-  transform: scale(0.96);
-  opacity: 0.8;
+  transform: scale(0.97);
+  opacity: 0.9;
 }
 
 .liquid-button {
@@ -40,5 +46,10 @@ body {
 }
 
 .liquid-button:active {
-  transform: scale(0.9);
+  transform: scale(0.92);
+}
+
+/* Custom scrollbar for iOS feel */
+::-webkit-scrollbar {
+  width: 0px;
 }
