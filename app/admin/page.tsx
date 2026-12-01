@@ -5,7 +5,6 @@ import { courses } from '@/data/courses';
 export default function AdminPage() {
   return (
     <div className="flex min-h-screen bg-gray-100">
-      {/* Sidebar */}
       <aside className="w-64 bg-udemy-dark text-white p-6">
         <h2 className="text-2xl font-bold mb-10">Admin Panel</h2>
         <nav className="space-y-4">
@@ -16,14 +15,12 @@ export default function AdminPage() {
         </nav>
       </aside>
 
-      {/* Main Content */}
       <main className="flex-1 p-10">
         <header className="flex justify-between items-center mb-10">
           <h1 className="text-3xl font-bold">Tableau de Bord</h1>
           <button className="bg-udemy-purple text-white px-4 py-2 rounded font-bold">+ Nouveau Cours</button>
         </header>
 
-        {/* Stats */}
         <div className="grid grid-cols-3 gap-6 mb-10">
           <div className="bg-white p-6 rounded-lg shadow border-l-4 border-blue-500">
             <p className="text-gray-500">Total Étudiants</p>
@@ -39,7 +36,6 @@ export default function AdminPage() {
           </div>
         </div>
 
-        {/* Course Table */}
         <div className="bg-white rounded-lg shadow overflow-hidden">
           <table className="w-full text-left">
             <thead className="bg-gray-50 border-b">
