@@ -11,12 +11,12 @@
   "dependencies": {
     "react": "^18",
     "react-dom": "^18",
-    "next": "15.0.3",
-    "lucide-react": "^0.446.0",
-    "zustand": "^4.5.5",
+    "next": "15.0.0",
+    "zustand": "^4",
+    "lucide-react": "^0.400.0",
     "tailwindcss": "^3.4.1",
     "postcss": "^8",
-    "autoprefixer": "^10.0.1"
+    "autoprefixer": "^10"
   },
   "devDependencies": {
     "typescript": "^5",
@@ -24,6 +24,6 @@
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "eslint": "^8",
-    "eslint-config-next": "15.0.3"
+    "eslint-config-next": "15.0.0"
   }
 }
