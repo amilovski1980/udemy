@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { Home, BookOpen, ShoppingCart, User, Search } from 'lucide-react';
 
-const TabBar = () => {
+export const TabBar = () => {
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50 px-4 pb-6 pt-2">
       <div className="max-w-md mx-auto glass-effect rounded-full px-6 py-3 flex justify-between items-center shadow-2xl border border-white/50">
@@ -26,7 +26,7 @@ const TabItem = ({ href, icon, label, active = false }: { href: string, icon: Re
   </Link>
 );
 
-const TopNav = () => {
+export const TopNav = () => {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 px-4 py-4">
       <div className="max-w-md mx-auto flex justify-between items-center glass-effect rounded-3xl px-5 py-3 shadow-lg border border-white/50">
@@ -43,5 +43,3 @@ const TopNav = () => {
     </nav>
   );
 };
-
-export default { TabBar, TopNav };
