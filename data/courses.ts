@@ -78,4 +78,3 @@ export const courses: Course[] = [
     description: 'Créez vos propres applications iPhone et iPad en utilisant Swift et SwiftUI.'
   },
 ];
-}
