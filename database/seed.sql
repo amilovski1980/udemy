@@ -16,7 +16,7 @@ INSERT INTO courses (id, instructor_id, title, slug, description, price, thumbna
   ('aaaaaaaa-0000-0000-0000-000000000001', '11111111-1111-1111-1111-111111111111',
    'Maîtriser Next.js 15 & TypeScript',
    'maitriser-nextjs-15-typescript',
-   'Construisez des applications web modernes, typées et performantes avec l''App Router, les Server Actions et Supabase. Projet final : une marketplace complète déployée en production.',
+   'Marre des sites lents et complexes ? Passez au niveau supérieur : maîtrisez Next.js 15, l''App Router et Supabase. Quatre chapitres, neuf leçons intensives pour tout comprendre. Du typage TypeScript aux Server Actions, on ne laisse rien au hasard. Le but ? Construire et déployer une marketplace complète, prête pour la production. Un projet concret, guidé par Marc Dubois.',
    49.90, 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&q=80',
    'Développement', 'INTERMEDIATE', TRUE),
 

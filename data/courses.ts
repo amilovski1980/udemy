@@ -88,7 +88,7 @@ export const courses: Course[] = [
     title: 'Maîtriser Next.js 15 & TypeScript',
     slug: 'maitriser-nextjs-15-typescript',
     description:
-      "Construisez des applications web modernes, typées et performantes avec l'App Router, les Server Actions et Supabase. Projet final : une marketplace complète déployée en production.",
+      "Marre des sites lents et complexes ? Passez au niveau supérieur : maîtrisez Next.js 15, l'App Router et Supabase. Quatre chapitres, neuf leçons intensives pour tout comprendre. Du typage TypeScript aux Server Actions, on ne laisse rien au hasard. Le but ? Construire et déployer une marketplace complète, prête pour la production. Un projet concret, guidé par Marc Dubois.",
     price: 49.9,
     rating: 4.9,
     reviews: 1842,
