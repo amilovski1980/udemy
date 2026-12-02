@@ -54,7 +54,7 @@ export default async function LearnPage(props: { params: Promise<{ slug: string 
     }));
 
   return (
-    <div className="-mx-4 -mt-24">
+    <div className="-mx-4 -mt-6">
       <CoursePlayer
         courseId={course.id}
         courseTitle={course.title}

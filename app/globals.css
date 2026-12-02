@@ -175,6 +175,23 @@ body {
   animation: rr-float-b 18s ease-in-out infinite;
 }
 
+/* Pastille de notification du panier */
+@keyframes rr-badge-pop {
+  0% { transform: scale(0.4); opacity: 0; }
+  55% { transform: scale(1.25); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.badge-pop {
+  animation: rr-badge-pop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge-pop {
+    animation: none;
+  }
+}
+
 /* Custom scrollbar for iOS feel */
 ::-webkit-scrollbar {
   width: 0px;

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { CheckCircle, Loader2, ArrowRight } from 'lucide-react';
@@ -11,6 +11,26 @@ import { useEnrollmentStore } from '@/lib/store/enrollment-store';
 // paiement revenu, jamais avant.
 
 export default function CheckoutSuccessPage() {
+  return (
+    <Suspense fallback={<SuccessSkeleton />}>
+      <CheckoutSuccess />
+    </Suspense>
+  );
+}
+
+function SuccessSkeleton() {
+  return (
+    <div className="pt-16 text-center animate-in fade-in duration-500">
+      <div className="w-20 h-20 mx-auto rounded-full rr-cta-warm flex items-center justify-center mb-4 shadow-xl shadow-[#FF7A18]/30">
+        <Loader2 size={40} className="text-white animate-spin" />
+      </div>
+      <h1 className="text-2xl font-black text-[#10173A] mb-2">Paiement accepté</h1>
+      <p className="text-sm text-[#6C7495] mb-6">Vérification de votre paiement…</p>
+    </div>
+  );
+}
+
+function CheckoutSuccess() {
   const params = useSearchParams();
   const sessionId = params.get('session_id');
   const { items, clearCart } = useCartStore();

@@ -20,7 +20,7 @@ export default async function CourseDetailPage(props: { params: Promise<{ id: st
 
   return (
     <div className="animate-in fade-in duration-500">
-      <div className="relative -mx-4 -mt-24 mb-6 h-64 overflow-hidden">
+      <div className="relative -mx-4 -mt-6 mb-6 h-64 overflow-hidden">
         <img src={course.image} alt={course.title} className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#10173A] via-[#10173A]/45 to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 p-6">
