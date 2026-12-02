@@ -1,60 +1,76 @@
 "use client";
+import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { Trash2, ArrowRight, ShoppingBag } from 'lucide-react';
 import { useCartStore } from '@/lib/store/cart-store';
 import { courses } from '@/data/courses';
-import { Trash2, ArrowRight } from 'lucide-react';
-import Link from 'next/link';
 
 export default function CartPage() {
   const { items, removeFromCart } = useCartStore();
+  const [mounted, setMounted] = useState(false);
 
-  const cartDetails = items.map(id => courses.find(c => c.id === id)).filter(Boolean);
+  useEffect(() => setMounted(true), []);
+
+  const cartDetails = items.map((id) => courses.find((c) => c.id === id)).filter(Boolean);
   const total = cartDetails.reduce((sum, course) => sum + (course?.price || 0), 0);
+
+  if (!mounted) {
+    return <div className="pt-12 text-center text-[#6C7495] text-sm">Chargement…</div>;
+  }
 
   if (items.length === 0) {
     return (
-      <div className="p-12 text-center">
-        <h1 className="text-3xl font-bold mb-4">Votre panier est vide</h1>
-        <Link href="/courses" className="text-udemy-purple font-bold hover:underline">
-          Parcourir les cours
-        </Link>
+      <div className="pt-12 animate-in fade-in duration-500">
+        <div className="ios-card p-8 text-center">
+          <ShoppingBag size={36} className="mx-auto text-[#C3CBE6] mb-3" />
+          <h1 className="text-lg font-black text-[#10173A] mb-1">Votre panier est vide</h1>
+          <p className="text-sm text-[#6C7495] mb-5">Ajoutez un cours pour commencer.</p>
+          <Link
+            href="/courses"
+            className="liquid-button inline-flex items-center gap-2 rr-cta text-white px-5 py-3 rounded-2xl font-bold text-sm"
+          >
+            Parcourir les cours <ArrowRight size={16} />
+          </Link>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="p-12 max-w-5xl mx-auto">
-      <h1 className="text-3xl font-bold mb-8">Panier</h1>
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-        <div className="lg:col-span-2 space-y-4">
-          {cartDetails.map((course, index) => (
-            <div key={`${course?.id}-${index}`} className="flex gap-4 border-b pb-4">
-              <img src={course?.image} className="w-24 h-20 object-cover rounded" alt={course?.title} />
-              <div className="flex-1">
-                <h3 className="font-bold">{course?.title}</h3>
-                <p className="text-sm text-gray-500">{course?.instructor}</p>
-              </div>
-              <div className="text-right">
-                <div className="font-bold mb-2">{course?.price} €</div>
-                <button 
-                  onClick={() => removeFromCart(course?.id || '')}
-                  className="text-red-500 hover:text-red-700 transition"
-                >
-                  <Trash2 size={18} />
-                </button>
-              </div>
+    <div className="animate-in fade-in duration-500">
+      <h1 className="text-3xl font-black text-[#10173A] tracking-tight mb-5 pt-2">Panier</h1>
+
+      <div className="space-y-3 mb-5">
+        {cartDetails.map((course) => (
+          <div key={course!.id} className="ios-card p-3 flex gap-3 items-center">
+            <img src={course!.image} className="w-16 h-16 object-cover rounded-2xl shrink-0" alt={course!.title} />
+            <div className="flex-1 min-w-0">
+              <p className="font-bold text-[13px] text-[#10173A] leading-tight truncate">{course!.title}</p>
+              <p className="text-[10px] text-[#6C7495]">{course!.instructor}</p>
+              <p className="font-black text-sm text-[#10173A] mt-1">{course!.price} €</p>
             </div>
-          ))}
-        </div>
-        <div className="bg-gray-50 p-6 rounded-lg h-fit">
-          <h2 className="text-xl font-bold mb-4">Sous-total</h2>
-          <div className="flex justify-between text-2xl font-bold mb-6">
-            <span>Total</span>
-            <span>{total.toFixed(2)} €</span>
+            <button
+              onClick={() => removeFromCart(course!.id)}
+              aria-label="Retirer du panier"
+              className="shrink-0 p-2 text-[#FF7A18] bg-[#FF7A18]/10 rounded-xl active:scale-90 transition"
+            >
+              <Trash2 size={15} />
+            </button>
           </div>
-          <Link href="/checkout" className="w-full bg-udemy-purple text-white py-3 font-bold text-center block rounded hover:bg-purple-700 transition flex items-center justify-center gap-2">
-            Passer la commande <ArrowRight size={20} />
-          </Link>
+        ))}
+      </div>
+
+      <div className="ios-card p-5">
+        <div className="flex justify-between text-base font-black text-[#10173A] mb-4">
+          <span>Total</span>
+          <span>{total.toFixed(2)} €</span>
         </div>
+        <Link
+          href="/checkout"
+          className="liquid-button w-full rr-cta text-white py-3.5 font-bold text-sm rounded-2xl flex items-center justify-center gap-2"
+        >
+          Passer la commande <ArrowRight size={18} />
+        </Link>
       </div>
     </div>
   );

@@ -9,7 +9,12 @@ export default function RootLayout({
 }) {
   return (
     <html lang="fr">
-      <body className="bg-ios-bg min-h-screen pb-24">
+      <body className="min-h-screen pb-24">
+        <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+          <div className="absolute -top-24 -left-16 w-72 h-72 rounded-full bg-[#2F5BFF]/30 blur-3xl float-a" />
+          <div className="absolute top-24 -right-20 w-80 h-80 rounded-full bg-[#7A4DFF]/25 blur-3xl float-b" />
+          <div className="absolute bottom-0 left-1/3 w-72 h-72 rounded-full bg-[#FF7A18]/25 blur-3xl float-a" />
+        </div>
         <TopNav />
         <main className="pt-24 px-4 max-w-md mx-auto">
           {children}

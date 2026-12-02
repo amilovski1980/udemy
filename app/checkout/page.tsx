@@ -1,63 +1,163 @@
 "use client";
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { useCartStore } from '@/lib/store/cart-store';
+import { useEnrollmentStore } from '@/lib/store/enrollment-store';
 import { courses } from '@/data/courses';
-import { CreditCard, Lock } from 'lucide-react';
+import { CreditCard, Lock, CheckCircle, ShieldCheck } from 'lucide-react';
 
 export default function CheckoutPage() {
-  const { items } = useCartStore();
-  const cartDetails = items.map(id => courses.find(c => c.id === id)).filter(Boolean);
+  const router = useRouter();
+  const { items, clearCart } = useCartStore();
+  const { enroll } = useEnrollmentStore();
+  const [status, setStatus] = useState<'idle' | 'processing' | 'done'>('idle');
+  const [error, setError] = useState<string | null>(null);
+
+  const cartDetails = items.map((id) => courses.find((c) => c.id === id)).filter(Boolean);
   const total = cartDetails.reduce((sum, course) => sum + (course?.price || 0), 0);
 
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (status !== 'idle') return;
+    if (cartDetails.length === 0) {
+      setError('Votre panier est vide.');
+      return;
+    }
+
+    const form = new FormData(e.currentTarget);
+    const card = String(form.get('card') || '').replace(/\s/g, '');
+    const expiry = String(form.get('expiry') || '').trim();
+    const cvc = String(form.get('cvc') || '').trim();
+
+    // Validation locale : la carte n'est jamais transmise. En production, ce
+    // formulaire est remplacé par Stripe Checkout (redirect session).
+    if (!/^\d{12,19}$/.test(card)) {
+      setError('Numéro de carte invalide.');
+      return;
+    }
+    if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(expiry)) {
+      setError("Date d'expiration invalide (MM/AA).");
+      return;
+    }
+    if (!/^\d{3,4}$/.test(cvc)) {
+      setError('CVC invalide.');
+      return;
+    }
+
+    setError(null);
+    setStatus('processing');
+
+    const ids = cartDetails.map((c) => c!.id);
+
+    try {
+      // Le serveur enregistre l'achat : c'est lui qui débloquera les vidéos.
+      const res = await fetch('/api/enroll', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ courseIds: ids }),
+      });
+
+      if (!res.ok) {
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(data.error ?? 'Le paiement a échoué.');
+      }
+
+      ids.forEach((id) => enroll(id));
+      clearCart();
+      setStatus('done');
+      router.push('/dashboard');
+      router.refresh();
+    } catch (err) {
+      setStatus('idle');
+      setError(err instanceof Error ? err.message : 'Le paiement a échoué.');
+    }
+  };
+
+  if (status === 'done') {
+    return (
+      <div className="pt-16 text-center animate-in fade-in duration-500">
+        <div className="w-20 h-20 mx-auto rounded-full rr-cta-warm flex items-center justify-center mb-4 shadow-xl shadow-[#FF7A18]/30">
+          <CheckCircle size={40} className="text-white" />
+        </div>
+        <h1 className="text-2xl font-black text-[#10173A] mb-2">Paiement accepté</h1>
+        <p className="text-sm text-[#6C7495]">Vos cours sont disponibles dans votre espace.</p>
+      </div>
+    );
+  }
+
   return (
-    <div className="p-12 max-w-4xl mx-auto">
-      <h1 className="text-3xl font-bold mb-8">Paiement sécurisé</h1>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-        <div className="space-y-6">
-          <div className="bg-white p-6 border rounded-lg shadow-sm">
-            <h2 className="text-lg font-bold mb-4 flex items-center gap-2">
-              <CreditCard size={20} /> Informations de paiement
-            </h2>
-            <div className="space-y-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Nom sur la carte</label>
-                <input type="text" className="w-full border p-2 rounded" placeholder="Jean Dupont" />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Numéro de carte</label>
-                <input type="text" className="w-full border p-2 rounded" placeholder="0000 0000 0000 0000" />
-              </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Expiration</label>
-                  <input type="text" className="w-full border p-2 rounded" placeholder="MM/YY" />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">CVC</label>
-                  <input type="text" className="w-full border p-2 rounded" placeholder="123" />
-                </div>
-              </div>
-            </div>
-            <button className="w-full bg-udemy-purple text-white py-3 font-bold rounded mt-6 hover:bg-purple-700 transition flex items-center justify-center gap-2">
-              <Lock size={18} /> Payer {total.toFixed(2)} €
-            </button>
+    <div className="animate-in fade-in duration-500">
+      <h1 className="text-2xl font-black text-[#10173A] mb-1 pt-2">Paiement sécurisé</h1>
+      <p className="text-xs text-[#6C7495] mb-5 flex items-center gap-1">
+        <ShieldCheck size={12} /> Prêt pour Stripe Checkout
+      </p>
+
+      <form onSubmit={handleSubmit} className="ios-card p-5 mb-4">
+        <h2 className="text-sm font-bold mb-4 flex items-center gap-2 text-[#10173A]">
+          <CreditCard size={16} className="text-[#2F5BFF]" /> Informations de paiement
+        </h2>
+        <div className="space-y-3">
+          <Field label="Nom sur la carte">
+            <input name="name" required type="text" placeholder="Jean Dupont" className="field" />
+          </Field>
+          <Field label="Numéro de carte">
+            <input name="card" required inputMode="numeric" placeholder="4242 4242 4242 4242" className="field" />
+          </Field>
+          <div className="grid grid-cols-2 gap-3">
+            <Field label="Expiration">
+              <input name="expiry" required placeholder="MM/AA" className="field" />
+            </Field>
+            <Field label="CVC">
+              <input name="cvc" required inputMode="numeric" placeholder="123" className="field" />
+            </Field>
           </div>
         </div>
-        <div className="bg-gray-50 p-6 rounded-lg h-fit">
-          <h2 className="text-lg font-bold mb-4">Récapitulatif</h2>
-          <div className="space-y-3 mb-4">
-            {cartDetails.map(course => (
-              <div key={course?.id} className="flex justify-between text-sm">
-                <span>{course?.title}</span>
-                <span className="font-bold">{course?.price} €</span>
-              </div>
-            ))}
-          </div>
-          <div className="border-t pt-4 flex justify-between text-xl font-bold">
-            <span>Total</span>
-            <span>{total.toFixed(2)} €</span>
-          </div>
+        {error && <p className="text-xs text-[#D92B2B] mt-3 font-semibold">{error}</p>}
+        <button
+          type="submit"
+          disabled={status === 'processing' || cartDetails.length === 0}
+          className="liquid-button w-full rr-cta text-white py-3.5 font-bold text-sm rounded-2xl mt-4 flex items-center justify-center gap-2 disabled:opacity-60"
+        >
+          <Lock size={16} />
+          {status === 'processing' ? 'Traitement…' : `Payer ${total.toFixed(2)} €`}
+        </button>
+        <p className="text-[10px] text-[#6C7495] mt-3 text-center">
+          Paiement simulé : aucun débit réel, aucune donnée bancaire transmise.
+        </p>
+      </form>
+
+      <div className="ios-card p-5">
+        <h2 className="text-sm font-bold mb-3 text-[#10173A]">Récapitulatif</h2>
+        <div className="space-y-2 mb-3">
+          {cartDetails.length === 0 && (
+            <p className="text-xs text-[#6C7495]">
+              Panier vide,{' '}
+              <Link href="/courses" className="text-[#2F5BFF] font-bold">
+                voir les cours
+              </Link>
+              .
+            </p>
+          )}
+          {cartDetails.map((course) => (
+            <div key={course?.id} className="flex justify-between text-xs text-[#3A4166] gap-3">
+              <span className="truncate">{course?.title}</span>
+              <span className="font-bold shrink-0">{course?.price} €</span>
+            </div>
+          ))}
+        </div>
+        <div className="border-t border-white/60 pt-3 flex justify-between text-base font-black text-[#10173A]">
+          <span>Total</span>
+          <span>{total.toFixed(2)} €</span>
         </div>
       </div>
     </div>
   );
 }
+
+const Field = ({ label, children }: { label: string; children: React.ReactNode }) => (
+  <div>
+    <label className="block text-[11px] font-semibold text-[#6C7495] mb-1">{label}</label>
+    {children}
+  </div>
+);
