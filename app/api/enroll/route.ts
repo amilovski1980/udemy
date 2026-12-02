@@ -2,12 +2,17 @@ import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { getCourse } from '@/data/courses';
 import { DEMO_COOKIE, supabaseConfigured } from '@/lib/access';
+import { config } from '@/lib/config';
+import { getSessionUser } from '@/lib/auth';
+import { addEnrollments } from '@/lib/enrollments';
+import { sendEnrollmentMail } from '@/lib/mailer';
 
-// Crée les inscriptions après paiement.
-// - Supabase configuré : les inscriptions réelles sont écrites par le webhook
-//   Stripe (service role) ; on valide ici les cours et on renvoie l'état attendu.
-// - Mode démo : on signe les cours achetés dans un cookie httpOnly, ce qui
-//   permet au serveur de débloquer les vidéos sans faire confiance au client.
+// Enregistre un achat.
+// - Stripe configuré : le client doit passer par /api/checkout puis par le
+//   webhook signé ; cette route refuse alors de créditer quoi que ce soit.
+// - Mode démo : l'achat est inscrit côté serveur (fichier .data) et signé
+//   dans un cookie httpOnly, ce qui débloque les vidéos sans faire confiance
+//   au navigateur.
 
 export async function POST(request: Request) {
   let body: unknown;
@@ -30,8 +35,40 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Cours inconnu.' }, { status: 404 });
   }
 
+  if (!config.payments.demoMode) {
+    return NextResponse.json(
+      { error: 'Paiement réel activé : utilisez Stripe Checkout.', checkout: '/api/checkout' },
+      { status: 402 }
+    );
+  }
+
   if (supabaseConfigured()) {
     return NextResponse.json({ enrolled: valid, source: 'supabase' });
+  }
+
+  const user = await getSessionUser();
+
+  if (user) {
+    const purchased = valid
+      .map((id) => getCourse(id))
+      .filter((course): course is NonNullable<ReturnType<typeof getCourse>> => Boolean(course));
+
+    const added = await addEnrollments(
+      purchased.map((course) => ({
+        userId: user.id,
+        courseId: course.id,
+        amount: course.price,
+        source: 'demo' as const,
+      }))
+    );
+
+    if (added.length > 0) {
+      await sendEnrollmentMail(
+        user.email,
+        user.name,
+        purchased.map((course) => ({ title: course.title, price: course.price }))
+      );
+    }
   }
 
   const store = await cookies();
@@ -45,7 +82,7 @@ export async function POST(request: Request) {
   }
 
   const merged = Array.from(new Set([...current, ...valid]));
-  const response = NextResponse.json({ enrolled: merged, source: 'demo' });
+  const response = NextResponse.json({ enrolled: merged, source: 'demo', persisted: Boolean(user) });
   response.cookies.set({
     name: DEMO_COOKIE,
     value: encodeURIComponent(JSON.stringify(merged)),

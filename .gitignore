@@ -30,3 +30,12 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
+ 
+# donnees locales (comptes du mode demo, hors depot) 
+/.data 
+
+# logs de developpement
+dev.log
+dev.err.log
+start.log
+*.log

@@ -1,17 +1,24 @@
 "use client";
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { BookOpen, Award, User, ArrowRight, PlayCircle } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { BookOpen, Award, User, ArrowRight, PlayCircle, LogIn, LogOut, ShieldCheck } from 'lucide-react';
 import { courses } from '@/data/courses';
 import { useEnrollmentStore } from '@/lib/store/enrollment-store';
 import { useCartStore } from '@/lib/store/cart-store';
+import { useSessionStore } from '@/lib/auth-client';
 
 export default function DashboardPage() {
+  const router = useRouter();
   const { enrollments, courseProgress } = useEnrollmentStore();
   const { items } = useCartStore();
+  const { user, loading: sessionLoading, refresh, logout } = useSessionStore();
   const [mounted, setMounted] = useState(false);
 
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    setMounted(true);
+    void refresh();
+  }, [refresh]);
 
   const enrolledCourses = enrollments
     .map((e) => ({ enrollment: e, course: courses.find((c) => c.id === e.courseId) }))
@@ -20,6 +27,11 @@ export default function DashboardPage() {
   const completed = mounted
     ? enrolledCourses.filter((e) => e.course && courseProgress(e.course.id) >= 100).length
     : 0;
+
+  const onLogout = async () => {
+    await logout();
+    router.replace('/login');
+  };
 
   if (!mounted) {
     return <div className="pt-12 text-center text-[#6C7495] text-sm">Chargement…</div>;
@@ -35,25 +47,55 @@ export default function DashboardPage() {
       </header>
 
       <div className="ios-card p-4 mb-6 flex items-center gap-4">
-        <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#2F5BFF] to-[#7A4DFF] flex items-center justify-center text-white shadow-lg shadow-[#2F5BFF]/30">
-          <User size={22} />
+        <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#2F5BFF] to-[#7A4DFF] flex items-center justify-center text-white shadow-lg shadow-[#2F5BFF]/30 shrink-0">
+          {user ? <ShieldCheck size={22} /> : <User size={22} />}
         </div>
         <div className="flex-1 min-w-0">
-          <p className="font-bold text-[#10173A] text-sm">Étudiant Roadrunner</p>
-          <p className="text-[11px] text-[#6C7495]">Session locale (non connecté)</p>
+          <p className="font-bold text-[#10173A] text-sm truncate">
+            {sessionLoading ? 'Chargement…' : user ? user.name : 'Invité'}
+          </p>
+          <p className="text-[11px] text-[#6C7495] truncate">
+            {user ? user.email : 'Non connecté'}
+          </p>
         </div>
+        {user ? (
+          <button
+            onClick={onLogout}
+            className="shrink-0 text-[11px] font-bold text-[#d92d20] bg-[#d92d20]/10 px-3 py-1.5 rounded-full inline-flex items-center gap-1 active:scale-95"
+          >
+            <LogOut size={12} /> Sortir
+          </button>
+        ) : (
+          <Link
+            href="/login"
+            className="shrink-0 text-[11px] font-bold text-[#2F5BFF] bg-[#2F5BFF]/10 px-3 py-1.5 rounded-full inline-flex items-center gap-1 active:scale-95"
+          >
+            <LogIn size={12} /> Connexion
+          </Link>
+        )}
+      </div>
+
+      <div className="flex gap-2 mb-6">
         <Link
           href="/studio"
-          className="text-[11px] font-bold text-[#2F5BFF] bg-[#2F5BFF]/10 px-3 py-1.5 rounded-full active:scale-95"
+          className="flex-1 glass-soft px-4 py-3 text-center text-[12px] font-bold text-[#10173A] active:scale-95"
         >
-          Studio
+          Studio formateur
         </Link>
+        {user?.role === 'ADMIN' && (
+          <Link
+            href="/admin"
+            className="flex-1 rr-cta text-white px-4 py-3 rounded-[18px] text-center text-[12px] font-bold active:scale-95"
+          >
+            Administration
+          </Link>
+        )}
       </div>
 
       {enrolledCourses.length === 0 ? (
         <div className="ios-card p-8 text-center">
           <BookOpen size={36} className="mx-auto text-[#C3CBE6] mb-3" />
-          <p className="font-bold text-[#10173A] mb-1">Aucun cours pour l'instant</p>
+          <p className="font-bold text-[#10173A] mb-1">Aucun cours pour l&apos;instant</p>
           <p className="text-sm text-[#6C7495] mb-5">
             {items.length > 0
               ? 'Votre panier vous attend, finalisez votre commande.'

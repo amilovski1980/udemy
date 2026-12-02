@@ -46,7 +46,21 @@ export const LEVEL_LABELS: Record<CourseLevel, string> = {
   ADVANCED: 'Avancé',
 };
 
-const V = 'https://storage.googleapis.com/gtv-videos-bucket/sample';
+// Vidéos de démonstration libres de droits (CC / domaine public).
+// L'ancien bucket gtv-videos-bucket renvoie 403 : ces sources sont servies
+// en 200 avec un content-type video/mp4.
+const DEMO_VIDEOS: Record<string, string> = {
+  ForBiggerBlazes: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_1MB.mp4',
+  ForBiggerEscapes: 'https://test-videos.co.uk/vids/jellyfish/mp4/h264/720/Jellyfish_720_10s_1MB.mp4',
+  ForBiggerJoyrides: 'https://test-videos.co.uk/vids/sintel/mp4/h264/720/Sintel_720_10s_1MB.mp4',
+  ForBiggerMeltdowns: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_2MB.mp4',
+  ForBiggerFun: 'https://media.w3.org/2010/05/video/movie_300.mp4',
+  Sintel: 'https://media.w3.org/2010/05/sintel/trailer.mp4',
+  TearsOfSteel: 'https://download.samplelib.com/mp4/sample-10s.mp4',
+  SubaruOutbackOnStreetAndDirt: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+};
+
+export const FALLBACK_VIDEO = 'https://media.w3.org/2010/05/sintel/trailer.mp4';
 
 const lesson = (
   chapterId: string,
@@ -60,7 +74,7 @@ const lesson = (
   id,
   chapterId,
   title,
-  videoUrl: `${V}/${file}.mp4`,
+  videoUrl: DEMO_VIDEOS[file] ?? FALLBACK_VIDEO,
   duration,
   position,
   isFreePreview,

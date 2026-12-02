@@ -26,6 +26,7 @@ export default function CoursePlayer({
   const [currentId, setCurrentId] = useState<string | null>(playable[0]?.id ?? null);
   const [mounted, setMounted] = useState(false);
   const [openChapter, setOpenChapter] = useState<string | null>(chapters[0]?.id ?? null);
+  const [videoError, setVideoError] = useState<string | null>(null);
 
   useEffect(() => setMounted(true), []);
 
@@ -47,15 +48,23 @@ export default function CoursePlayer({
     <div className="pb-6">
       <div className="bg-black relative">
         {current && current.videoUrl ? (
-          <video
-            key={current.id}
-            src={current.videoUrl}
-            controls
-            controlsList="nodownload"
-            playsInline
-            className="w-full aspect-video bg-black"
-            poster={undefined}
-          />
+          <>
+            <video
+              key={current.id}
+              src={current.videoUrl}
+              controls
+              controlsList="nodownload"
+              playsInline
+              className="w-full aspect-video bg-black"
+              onError={() => setVideoError(current.videoUrl)}
+              onLoadStart={() => setVideoError(null)}
+            />
+            {videoError === current.videoUrl && (
+              <p className="bg-[#D92B2B] text-white text-[11px] font-semibold px-4 py-2 text-center">
+                Vidéo de démonstration indisponible. Vérifiez votre connexion puis rechargez la page.
+              </p>
+            )}
+          </>
         ) : (
           <div className="w-full aspect-video bg-black flex flex-col items-center justify-center text-center px-6">
             <Lock size={32} className="text-white/40 mb-3" />

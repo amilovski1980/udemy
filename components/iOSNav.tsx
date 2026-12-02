@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { Home, BookOpen, ShoppingCart, User, Search } from 'lucide-react';
+import { Home, BookOpen, ShoppingCart, User } from 'lucide-react';
 
 export const TabBar = () => {
   return (
@@ -37,19 +37,19 @@ export const TopNav = () => {
     <nav className="fixed top-0 left-0 right-0 z-50 px-4 py-3">
       <div className="max-w-md mx-auto flex justify-between items-center glass rounded-[24px] px-4 py-2.5">
         <div className="flex items-center gap-2 min-w-0">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#2F5BFF] via-[#4A6BFF] to-[#7A4DFF] flex items-center justify-center text-white font-black text-lg shadow-lg shadow-[#2F5BFF]/35">
-            R
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#2F5BFF] via-[#4A6BFF] to-[#7A4DFF] flex items-center justify-center text-white font-black text-lg shadow-lg shadow-[#2F5BFF]/35 overflow-hidden">
+            <img src="/mark.svg" alt="" className="w-6 h-6" />
           </div>
           <span className="font-black text-[15px] tracking-tight text-[#10173A] truncate">
             Roadrunner
           </span>
         </div>
         <Link
-          href="/courses"
-          aria-label="Rechercher"
+          href="/login"
+          aria-label="Mon compte"
           className="p-2 rounded-xl text-[#6C7495] bg-white/50 border border-white/60 active:scale-90 transition-transform"
         >
-          <Search size={18} />
+          <User size={18} />
         </Link>
       </div>
     </nav>

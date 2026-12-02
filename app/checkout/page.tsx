@@ -1,11 +1,16 @@
 "use client";
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useCartStore } from '@/lib/store/cart-store';
 import { useEnrollmentStore } from '@/lib/store/enrollment-store';
 import { courses } from '@/data/courses';
-import { CreditCard, Lock, CheckCircle, ShieldCheck } from 'lucide-react';
+import { CreditCard, Lock, CheckCircle, ShieldCheck, ExternalLink } from 'lucide-react';
+
+interface PaymentConfig {
+  stripe: { configured: boolean };
+  demoMode: boolean;
+}
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -13,9 +18,53 @@ export default function CheckoutPage() {
   const { enroll } = useEnrollmentStore();
   const [status, setStatus] = useState<'idle' | 'processing' | 'done'>('idle');
   const [error, setError] = useState<string | null>(null);
+  const [payment, setPayment] = useState<PaymentConfig | null>(null);
 
   const cartDetails = items.map((id) => courses.find((c) => c.id === id)).filter(Boolean);
   const total = cartDetails.reduce((sum, course) => sum + (course?.price || 0), 0);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch('/api/config', { cache: 'no-store' });
+        const data = (await res.json()) as PaymentConfig;
+        if (!cancelled) setPayment(data);
+      } catch {
+        if (!cancelled) setPayment({ stripe: { configured: false }, demoMode: true });
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const stripeReady = payment?.stripe.configured ?? false;
+
+  const payWithStripe = async (ids: string[]) => {
+    setError(null);
+    setStatus('processing');
+    try {
+      const res = await fetch('/api/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ courseIds: ids }),
+      });
+      const data = (await res.json()) as { url?: string; error?: string };
+
+      if (!res.ok || !data.url) {
+        setStatus('idle');
+        setError(data.error ?? 'Stripe indisponible pour le moment.');
+        return;
+      }
+
+      // Le panier n'est vidé qu'au retour de Stripe (page /checkout/success).
+      window.location.href = data.url;
+    } catch {
+      setStatus('idle');
+      setError('Réseau indisponible, réessayez.');
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -25,13 +74,19 @@ export default function CheckoutPage() {
       return;
     }
 
+    const ids = cartDetails.map((c) => c!.id);
+
+    if (stripeReady) {
+      await payWithStripe(ids);
+      return;
+    }
+
     const form = new FormData(e.currentTarget);
     const card = String(form.get('card') || '').replace(/\s/g, '');
     const expiry = String(form.get('expiry') || '').trim();
     const cvc = String(form.get('cvc') || '').trim();
 
-    // Validation locale : la carte n'est jamais transmise. En production, ce
-    // formulaire est remplacé par Stripe Checkout (redirect session).
+    // Mode démo : validation locale, aucune donnée bancaire n'est transmise.
     if (!/^\d{12,19}$/.test(card)) {
       setError('Numéro de carte invalide.');
       return;
@@ -47,8 +102,6 @@ export default function CheckoutPage() {
 
     setError(null);
     setStatus('processing');
-
-    const ids = cartDetails.map((c) => c!.id);
 
     try {
       // Le serveur enregistre l'achat : c'est lui qui débloquera les vidéos.
@@ -90,40 +143,59 @@ export default function CheckoutPage() {
     <div className="animate-in fade-in duration-500">
       <h1 className="text-2xl font-black text-[#10173A] mb-1 pt-2">Paiement sécurisé</h1>
       <p className="text-xs text-[#6C7495] mb-5 flex items-center gap-1">
-        <ShieldCheck size={12} /> Prêt pour Stripe Checkout
+        <ShieldCheck size={12} />
+        {stripeReady ? 'Redirection vers Stripe Checkout' : 'Mode démo — paiement simulé'}
       </p>
 
       <form onSubmit={handleSubmit} className="ios-card p-5 mb-4">
         <h2 className="text-sm font-bold mb-4 flex items-center gap-2 text-[#10173A]">
           <CreditCard size={16} className="text-[#2F5BFF]" /> Informations de paiement
         </h2>
-        <div className="space-y-3">
-          <Field label="Nom sur la carte">
-            <input name="name" required type="text" placeholder="Jean Dupont" className="field" />
-          </Field>
-          <Field label="Numéro de carte">
-            <input name="card" required inputMode="numeric" placeholder="4242 4242 4242 4242" className="field" />
-          </Field>
-          <div className="grid grid-cols-2 gap-3">
-            <Field label="Expiration">
-              <input name="expiry" required placeholder="MM/AA" className="field" />
-            </Field>
-            <Field label="CVC">
-              <input name="cvc" required inputMode="numeric" placeholder="123" className="field" />
-            </Field>
+
+        {stripeReady ? (
+          <div className="glass-soft p-4 text-[12px] text-[#3A4166] leading-relaxed">
+            Vous allez être redirigé vers la page de paiement sécurisée Stripe.
+            <br />
+            Aucune donnée de carte ne transite par ce site.
           </div>
-        </div>
+        ) : (
+          <div className="space-y-3">
+            <Field label="Nom sur la carte">
+              <input name="name" required type="text" placeholder="Jean Dupont" className="field" />
+            </Field>
+            <Field label="Numéro de carte">
+              <input name="card" required inputMode="numeric" placeholder="4242 4242 4242 4242" className="field" />
+            </Field>
+            <div className="grid grid-cols-2 gap-3">
+              <Field label="Expiration">
+                <input name="expiry" required placeholder="MM/AA" className="field" />
+              </Field>
+              <Field label="CVC">
+                <input name="cvc" required inputMode="numeric" placeholder="123" className="field" />
+              </Field>
+            </div>
+          </div>
+        )}
+
         {error && <p className="text-xs text-[#D92B2B] mt-3 font-semibold">{error}</p>}
+
         <button
           type="submit"
           disabled={status === 'processing' || cartDetails.length === 0}
           className="liquid-button w-full rr-cta text-white py-3.5 font-bold text-sm rounded-2xl mt-4 flex items-center justify-center gap-2 disabled:opacity-60"
         >
-          <Lock size={16} />
-          {status === 'processing' ? 'Traitement…' : `Payer ${total.toFixed(2)} €`}
+          {stripeReady ? <ExternalLink size={16} /> : <Lock size={16} />}
+          {status === 'processing'
+            ? 'Traitement…'
+            : stripeReady
+              ? `Payer ${total.toFixed(2)} € avec Stripe`
+              : `Payer ${total.toFixed(2)} €`}
         </button>
+
         <p className="text-[10px] text-[#6C7495] mt-3 text-center">
-          Paiement simulé : aucun débit réel, aucune donnée bancaire transmise.
+          {stripeReady
+            ? 'Encaissement et confirmation gérés par Stripe.'
+            : 'Paiement simulé : aucun débit réel, aucune donnée bancaire transmise.'}
         </p>
       </form>
 
@@ -146,7 +218,7 @@ export default function CheckoutPage() {
             </div>
           ))}
         </div>
-        <div className="border-t border-white/60 pt-3 flex justify-between text-base font-black text-[#10173A]">
+        <div className="border-t border-white/60 pt-3 flex justify-between text-[#10173A] font-black text-sm">
           <span>Total</span>
           <span>{total.toFixed(2)} €</span>
         </div>
@@ -156,8 +228,8 @@ export default function CheckoutPage() {
 }
 
 const Field = ({ label, children }: { label: string; children: React.ReactNode }) => (
-  <div>
-    <label className="block text-[11px] font-semibold text-[#6C7495] mb-1">{label}</label>
+  <label className="block">
+    <span className="block text-[10px] font-bold uppercase tracking-wide text-[#6C7495] mb-1">{label}</span>
     {children}
-  </div>
+  </label>
 );

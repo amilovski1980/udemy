@@ -65,36 +65,36 @@ ON CONFLICT (id) DO NOTHING;
 -- ---------- LEÇONS ----------
 INSERT INTO lessons (chapter_id, title, video_url, duration, position, is_free_preview) VALUES
   -- Next.js 15
-  ('bbbbbbbb-0000-0000-0000-000000000101', 'Bienvenue dans le cours', 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4', 240, 0, TRUE),
-  ('bbbbbbbb-0000-0000-0000-000000000101', 'Installer Next.js 15 et TypeScript', 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4', 900, 1, FALSE),
-  ('bbbbbbbb-0000-0000-0000-000000000101', 'Structure de l''App Router', 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4', 1200, 2, FALSE),
-  ('bbbbbbbb-0000-0000-0000-000000000102', 'Server vs Client Components', 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4', 1500, 0, FALSE),
-  ('bbbbbbbb-0000-0000-0000-000000000102', 'Routes dynamiques et layouts imbriqués', 'https://storage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4', 1320, 1, FALSE),
-  ('bbbbbbbb-0000-0000-0000-000000000103', 'Server Actions et mutations', 'https://storage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4', 1680, 0, FALSE),
-  ('bbbbbbbb-0000-0000-0000-000000000103', 'Authentification avec Supabase', 'https://storage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4', 1860, 1, FALSE),
-  ('bbbbbbbb-0000-0000-0000-000000000104', 'Variable d''environnement et build', 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4', 780, 0, FALSE),
-  ('bbbbbbbb-0000-0000-0000-000000000104', 'Déployer sur Vercel', 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4', 1020, 1, FALSE),
+  ('bbbbbbbb-0000-0000-0000-000000000101', 'Bienvenue dans le cours', 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_1MB.mp4', 240, 0, TRUE),
+  ('bbbbbbbb-0000-0000-0000-000000000101', 'Installer Next.js 15 et TypeScript', 'https://test-videos.co.uk/vids/jellyfish/mp4/h264/720/Jellyfish_720_10s_1MB.mp4', 900, 1, FALSE),
+  ('bbbbbbbb-0000-0000-0000-000000000101', 'Structure de l''App Router', 'https://test-videos.co.uk/vids/sintel/mp4/h264/720/Sintel_720_10s_1MB.mp4', 1200, 2, FALSE),
+  ('bbbbbbbb-0000-0000-0000-000000000102', 'Server vs Client Components', 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_2MB.mp4', 1500, 0, FALSE),
+  ('bbbbbbbb-0000-0000-0000-000000000102', 'Routes dynamiques et layouts imbriqués', 'https://media.w3.org/2010/05/sintel/trailer.mp4', 1320, 1, FALSE),
+  ('bbbbbbbb-0000-0000-0000-000000000103', 'Server Actions et mutations', 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4', 1680, 0, FALSE),
+  ('bbbbbbbb-0000-0000-0000-000000000103', 'Authentification avec Supabase', 'https://download.samplelib.com/mp4/sample-10s.mp4', 1860, 1, FALSE),
+  ('bbbbbbbb-0000-0000-0000-000000000104', 'Variable d''environnement et build', 'https://media.w3.org/2010/05/video/movie_300.mp4', 780, 0, FALSE),
+  ('bbbbbbbb-0000-0000-0000-000000000104', 'Déployer sur Vercel', 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_1MB.mp4', 1020, 1, FALSE),
 
   -- UI/UX iOS
-  ('bbbbbbbb-0000-0000-0000-000000000201', 'Pourquoi le mobile-first', 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4', 600, 0, TRUE),
-  ('bbbbbbbb-0000-0000-0000-000000000201', 'Human Interface Guidelines', 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4', 1140, 1, FALSE),
-  ('bbbbbbbb-0000-0000-0000-000000000202', 'Grilles et typographie iOS', 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4', 960, 0, FALSE),
-  ('bbbbbbbb-0000-0000-0000-000000000202', 'Composants et Auto Layout', 'https://storage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4', 1320, 1, FALSE),
-  ('bbbbbbbb-0000-0000-0000-000000000203', 'Prototyper les transitions', 'https://storage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4', 1080, 0, FALSE),
-  ('bbbbbbbb-0000-0000-0000-000000000203', 'Tester avec de vrais utilisateurs', 'https://storage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4', 1260, 1, FALSE),
+  ('bbbbbbbb-0000-0000-0000-000000000201', 'Pourquoi le mobile-first', 'https://test-videos.co.uk/vids/jellyfish/mp4/h264/720/Jellyfish_720_10s_1MB.mp4', 600, 0, TRUE),
+  ('bbbbbbbb-0000-0000-0000-000000000201', 'Human Interface Guidelines', 'https://test-videos.co.uk/vids/sintel/mp4/h264/720/Sintel_720_10s_1MB.mp4', 1140, 1, FALSE),
+  ('bbbbbbbb-0000-0000-0000-000000000202', 'Grilles et typographie iOS', 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_2MB.mp4', 960, 0, FALSE),
+  ('bbbbbbbb-0000-0000-0000-000000000202', 'Composants et Auto Layout', 'https://media.w3.org/2010/05/sintel/trailer.mp4', 1320, 1, FALSE),
+  ('bbbbbbbb-0000-0000-0000-000000000203', 'Prototyper les transitions', 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4', 1080, 0, FALSE),
+  ('bbbbbbbb-0000-0000-0000-000000000203', 'Tester avec de vrais utilisateurs', 'https://download.samplelib.com/mp4/sample-10s.mp4', 1260, 1, FALSE),
 
   -- React avancé
-  ('bbbbbbbb-0000-0000-0000-000000000301', 'Le modèle de rendu expliqué', 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4', 1440, 0, TRUE),
-  ('bbbbbbbb-0000-0000-0000-000000000301', 'Reconciliation et clés', 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4', 1080, 1, FALSE),
-  ('bbbbbbbb-0000-0000-0000-000000000302', 'Suspense et streaming SSR', 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4', 1620, 0, FALSE),
-  ('bbbbbbbb-0000-0000-0000-000000000302', 'Cache et revalidation', 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4', 1380, 1, FALSE),
-  ('bbbbbbbb-0000-0000-0000-000000000303', 'Profiler dans le navigateur', 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4', 1500, 0, FALSE),
-  ('bbbbbbbb-0000-0000-0000-000000000303', 'Tests de charge et métriques', 'https://storage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4', 1200, 1, FALSE),
+  ('bbbbbbbb-0000-0000-0000-000000000301', 'Le modèle de rendu expliqué', 'https://media.w3.org/2010/05/video/movie_300.mp4', 1440, 0, TRUE),
+  ('bbbbbbbb-0000-0000-0000-000000000301', 'Reconciliation et clés', 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_1MB.mp4', 1080, 1, FALSE),
+  ('bbbbbbbb-0000-0000-0000-000000000302', 'Suspense et streaming SSR', 'https://test-videos.co.uk/vids/jellyfish/mp4/h264/720/Jellyfish_720_10s_1MB.mp4', 1620, 0, FALSE),
+  ('bbbbbbbb-0000-0000-0000-000000000302', 'Cache et revalidation', 'https://test-videos.co.uk/vids/sintel/mp4/h264/720/Sintel_720_10s_1MB.mp4', 1380, 1, FALSE),
+  ('bbbbbbbb-0000-0000-0000-000000000303', 'Profiler dans le navigateur', 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_2MB.mp4', 1500, 0, FALSE),
+  ('bbbbbbbb-0000-0000-0000-000000000303', 'Tests de charge et métriques', 'https://media.w3.org/2010/05/sintel/trailer.mp4', 1200, 1, FALSE),
 
   -- PostgreSQL
-  ('bbbbbbbb-0000-0000-0000-000000000401', 'Clés, contraintes et intégrité', 'https://storage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4', 1020, 0, TRUE),
-  ('bbbbbbbb-0000-0000-0000-000000000401', 'Normalisation en pratique', 'https://storage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4', 1260, 1, FALSE),
-  ('bbbbbbbb-0000-0000-0000-000000000402', 'B-tree, GIN et index partiels', 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4', 1440, 0, FALSE),
-  ('bbbbbbbb-0000-0000-0000-000000000402', 'Lire un EXPLAIN ANALYZE', 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4', 1320, 1, FALSE),
-  ('bbbbbbbb-0000-0000-0000-000000000403', 'Transactions et isolation', 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4', 1080, 0, FALSE),
-  ('bbbbbbbb-0000-0000-0000-000000000403', 'Row Level Security', 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4', 1140, 1, FALSE);
+  ('bbbbbbbb-0000-0000-0000-000000000401', 'Clés, contraintes et intégrité', 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4', 1020, 0, TRUE),
+  ('bbbbbbbb-0000-0000-0000-000000000401', 'Normalisation en pratique', 'https://download.samplelib.com/mp4/sample-10s.mp4', 1260, 1, FALSE),
+  ('bbbbbbbb-0000-0000-0000-000000000402', 'B-tree, GIN et index partiels', 'https://media.w3.org/2010/05/video/movie_300.mp4', 1440, 0, FALSE),
+  ('bbbbbbbb-0000-0000-0000-000000000402', 'Lire un EXPLAIN ANALYZE', 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_1MB.mp4', 1320, 1, FALSE),
+  ('bbbbbbbb-0000-0000-0000-000000000403', 'Transactions et isolation', 'https://test-videos.co.uk/vids/jellyfish/mp4/h264/720/Jellyfish_720_10s_1MB.mp4', 1080, 0, FALSE),
+  ('bbbbbbbb-0000-0000-0000-000000000403', 'Row Level Security', 'https://test-videos.co.uk/vids/sintel/mp4/h264/720/Sintel_720_10s_1MB.mp4', 1140, 1, FALSE);
